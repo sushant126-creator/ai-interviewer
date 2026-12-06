@@ -76,8 +76,8 @@
   border-bottom-color: #f4b942;
 }
 
-/* ---------- Logout ---------- */
-.logout-btn {
+/* ---------- Authentication action ---------- */
+.auth-btn {
   padding: 9px 22px;
   font-family: inherit;
   font-size: 0.95rem;
@@ -90,11 +90,11 @@
   transition: background 0.15s;
 }
 
-.logout-btn:hover {
+.auth-btn:hover {
   background: #e2a21f;
 }
 
-.logout-btn:focus-visible,
+.auth-btn:focus-visible,
 .nav-link:focus-visible {
   outline: 3px solid #f4b942;
   outline-offset: 3px;

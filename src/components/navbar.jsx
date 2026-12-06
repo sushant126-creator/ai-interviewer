@@ -1,11 +1,23 @@
+import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import '../styles/navbar.css'
 
+const hasSavedUser = () => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    return user !== null && typeof user === "object" && !Array.isArray(user);
+  } catch {
+    return false;
+  }
+};
+
 const Navbar = () => {
   const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(hasSavedUser);
 
   const handleLogout = () => {
     localStorage.removeItem("user");
+    setIsLoggedIn(false);
     navigate("/login");
   };
 
@@ -55,9 +67,12 @@ const Navbar = () => {
         </NavLink>
       </div>
 
-      {/* logout button */}
       <div>
-        <button className='logout-btn' onClick={handleLogout}>Logout</button>
+        {isLoggedIn ? (
+          <button className='auth-btn' onClick={handleLogout}>Logout</button>
+        ) : (
+          <button className='auth-btn' onClick={() => navigate("/login")}>Login</button>
+        )}
       </div>
 
     </nav>
