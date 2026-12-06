@@ -1,0 +1,102 @@
+:root {
+  --page-green: #153f40;
+  --page-yellow: #f5b942;
+  --page-text: #142a2a;
+  --page-muted: #5b706f;
+  --page-border: #dbe4e2;
+}
+
+.pg {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  color: var(--page-text);
+  line-height: 1.65;
+}
+
+.pg h1,
+.pg h2 {
+  color: var(--page-green);
+}
+
+.pg h1 {
+  margin-top: 0;
+}
+
+.lead {
+  color: var(--page-muted);
+  font-size: 1.1rem;
+}
+
+.plain {
+  padding-left: 1.25rem;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--page-border);
+  border-radius: 16px;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  color: var(--page-green);
+  font-weight: 600;
+}
+
+.form input,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--page-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: 2px solid var(--page-green);
+  outline-offset: 1px;
+}
+
+.btn {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--page-yellow);
+  color: var(--page-text);
+}
+
+.ok {
+  margin: 0;
+  color: #17653a;
+}
+
+.contact-error {
+  margin: 0;
+  color: #991b1b;
+}
+
+@media (max-width: 680px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

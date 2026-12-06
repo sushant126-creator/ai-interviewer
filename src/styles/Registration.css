@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap");
+
+.reg-page {
+  --ink: #17292d;
+  --muted: #5b6f74;
+  --line: #a9b9bd;
+  --teal: #12403f;
+  --teal-soft: #1f5a58;
+  --amber: #f4b942;
+  --amber-deep: #e2a21f;
+  --paper: #f3f6f8;
+
+  display: flex;
+  min-height: 100vh;
+  font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+
+/* ---------- Left panel: a mock interview exchange ---------- */
+.reg-left {
+  flex: 0 0 42%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--teal);
+  color: #eef6f3;
+  overflow: hidden;
+}
+
+.reg-left::before,
+.reg-left::after {
+  position: absolute;
+  max-width: 270px;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.reg-left::before {
+  content: "Tell me about yourself.";
+  top: 12%;
+  left: 12%;
+  background: var(--teal-soft);
+  color: #eef6f3;
+  border-radius: 20px 20px 20px 4px;
+}
+
+.reg-left::after {
+  content: "Ready when you are.";
+  top: calc(12% + 96px);
+  right: 12%;
+  background: var(--amber);
+  color: #2b2100;
+  font-weight: 600;
+  border-radius: 20px 20px 4px 20px;
+}
+
+.reg-left-text {
+  position: relative;
+  padding: 56px;
+  max-width: 500px;
+}
+
+.reg-left-text h1 {
+  margin: 0 0 18px;
+  font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.reg-left-text p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #c4dad5;
+}
+
+/* ---------- Right panel ---------- */
+.reg-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 64px 40px;
+}
+
+.reg-form {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.reg-title {
+  margin: 0 0 8px;
+  font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: -0.02em;
+}
+
+.reg-subtitle {
+  margin: 0 0 36px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.reg-section {
+  margin: 36px 0 22px;
+  padding-left: 14px;
+  border-left: 5px solid var(--amber);
+  font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.reg-form label {
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Underline-style fields instead of boxes */
+.reg-form input,
+.reg-form select,
+.reg-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 22px;
+  padding: 10px 2px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  transition: border-color 0.15s;
+}
+
+.reg-form textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.reg-form input::placeholder,
+.reg-form textarea::placeholder {
+  color: #8ea0a4;
+}
+
+.reg-form input:focus,
+.reg-form select:focus,
+.reg-form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--teal);
+  box-shadow: 0 2px 0 0 var(--teal);
+}
+
+.reg-button {
+  margin-top: 16px;
+  padding: 16px 24px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2b2100;
+  background: var(--amber);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.reg-button:hover {
+  background: var(--amber-deep);
+}
+
+.reg-button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.reg-error {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  color: #8a1c1c;
+  background: #fde8e8;
+  border-left: 4px solid #c62828;
+  font-weight: 600;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .reg-page {
+    flex-direction: column;
+  }
+
+  .reg-left {
+    position: static;
+    height: auto;
+    flex: none;
+  }
+
+  .reg-left::before,
+  .reg-left::after {
+    display: none;
+  }
+
+  .reg-left-text {
+    padding: 32px 24px;
+  }
+
+  .reg-left-text h1 {
+    font-size: 2rem;
+  }
+
+  .reg-right {
+    padding: 32px 20px 48px;
+  }
+}

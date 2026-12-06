@@ -1,0 +1,59 @@
+:root {
+  --pi-green: #153f40;
+  --pi-yellow: #f5b942;
+  --pi-bg: #f6f8f7;
+  --pi-card: #ffffff;
+  --pi-text: #142a2a;
+  --pi-muted: #5b706f;
+  --pi-border: #dbe4e2;
+}
+
+.pi-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  color: var(--pi-text);
+  font-family: "Outfit", "Google Sans", system-ui, sans-serif;
+}
+
+.pi-header h1 { margin: 0 0 4px; font-size: 2rem; color: var(--pi-green); }
+.pi-summary { margin: 0 0 24px; color: var(--pi-muted); }
+.pi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pi-card {
+  background: var(--pi-card); border: 1px solid var(--pi-border);
+  border-left: 4px solid var(--pi-yellow); border-radius: 10px; padding: 16px 20px;
+}
+.pi-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pi-main { flex: 1 1 260px; }
+.pi-main h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.pi-meta { margin: 0; color: var(--pi-muted); font-size: 0.9rem; }
+.pi-score { font-weight: 600; font-size: 1.1rem; padding: 6px 14px; border-radius: 8px; }
+.pi-score.high { background: #dff3e6; color: #17653a; }
+.pi-score.mid { background: #fdf0cf; color: #8a5a00; }
+.pi-score.low { background: #fbe0dc; color: #9b2c20; }
+.pi-toggle {
+  background: none; border: 1px solid var(--pi-green); color: var(--pi-green);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit;
+}
+.pi-toggle:hover { background: var(--pi-green); color: #fff; }
+.pi-feedback {
+  margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--pi-border);
+  line-height: 1.6;
+}
+.pi-empty {
+  text-align: center; padding: 56px 16px; background: var(--pi-card);
+  border: 1px dashed var(--pi-border); border-radius: 12px;
+}
+.pi-empty h2 { margin: 0 0 8px; color: var(--pi-green); }
+.pi-empty p { color: var(--pi-muted); margin: 0 0 20px; }
+.pi-btn {
+  display: inline-block; background: var(--pi-yellow); color: var(--pi-green);
+  font-weight: 600; padding: 10px 22px; border-radius: 999px; text-decoration: none;
+}
+.pi-toggle:focus-visible, .pi-btn:focus-visible {
+  outline: 3px solid var(--pi-yellow); outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .pi-page { padding: 24px 16px 48px; }
+}
